@@ -1,0 +1,21 @@
+name: Send Weekly Energy Trend Report
+
+on:
+  push:
+    paths:
+      - energy_trend_output.html
+
+jobs:
+  send-trend-email:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Send weekly trend report
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_PASS: ${{ secrets.GMAIL_PASS }}
+          RECIPIENT: ${{ secrets.RECIPIENT }}
+        run: |
+          WEEK=$(python3 -c "from datetime import datetime; print(datetime.now().strftime('%Y-W%V'))")
+          python3 send_email.py "🔍 能源趨勢週報 ${WEEK}" energy_trend_output.html

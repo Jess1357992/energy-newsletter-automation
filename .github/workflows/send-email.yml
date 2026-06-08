@@ -1,0 +1,21 @@
+name: Send Daily Energy Newsletter
+
+on:
+  push:
+    paths:
+      - energy_news_output.html
+
+jobs:
+  send-email:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Send daily newsletter
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_PASS: ${{ secrets.GMAIL_PASS }}
+          RECIPIENT: ${{ secrets.RECIPIENT }}
+        run: |
+          DATE=$(date '+%Y-%m-%d')
+          python3 send_email.py "⚡ 每日能源快報 — ${DATE}" energy_news_output.html
